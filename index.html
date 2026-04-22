@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Code Assistant</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- CodeMirror (Editor) CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar / Camera Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>Code<span>Wave</span></h1>
+                <div class="live-badge">● LIVE</div>
+            </div>
+
+            <div class="camera-container">
+                <video id="input_video" autoplay playsinline muted></video>
+                <canvas id="output_canvas"></canvas>
+            </div>
+
+            <div class="gesture-status">
+                <h3>Detected Gesture</h3>
+                <div id="current-gesture" class="gesture-card">
+                    <span class="icon">✋</span>
+                    <span class="text">Waiting...</span>
+                </div>
+                <div class="confidence-meter">
+                    <div id="confidence-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="shortcuts-legend">
+                <h3>Mappings</h3>
+                <ul>
+                    <li><span class="key">✌️</span> const var</li>
+                    <li><span class="key">👍</span> console.log</li>
+                    <li><span class="key">☝️</span> function</li>
+                    <li><span class="key">✊</span> Backspace</li>
+                    <li><span class="key">👋</span> Enter</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Editor Area -->
+        <main class="editor-area">
+            <header class="editor-header">
+                <div class="tab actively">script.js</div>
+                <div class="actions">
+                    <button id="run-btn">▶ Run</button>
+                    <button id="clear-btn">Clear</button>
+                </div>
+            </header>
+            <div id="editor-wrapper"></div>
+
+            <!-- Console Output Mockup -->
+            <div class="console-panel">
+                <div class="console-header">Console Output</div>
+                <div id="console-output" class="console-body">
+                    <span class="log-info">Ready for input...</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="gesture-logic.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
